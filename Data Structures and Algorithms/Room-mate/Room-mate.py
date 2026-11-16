@@ -50,6 +50,28 @@ class Student:
         studentDatabase.append(newAccount)
 
 class Matching:
+    #scratch algorithm 
+    newAccount = Student.accountCreation()
+
+    def scratch_match(newAccount,studentDatabase):
+        potential_matches = []
+        for students in studentDatabase:
+            """
+                New algorithm to match the users together
+            """
+            if newAccount["id"] == studentDatabase["id"]:
+                continue
+
+            score = 0 
+            if newAccount["major"] == studentDatabase["major"]:
+                score += 1
+            if newAccount["classification"] == studentDatabase["classification"]:
+                score += 1
+        
+        potential_matches.append({"name":studentDatabase["name"], "score":score})
+        
+        return sorted(potential_matches, key = lambda x: x['score'], reverse = True)
+
     def matching_level():
         """
             Calculates the matching level between two students 
@@ -73,9 +95,9 @@ class Matching:
 
 #Student Database, using a list for easier traversal and accessibility
 studentDatabase = [
-    ["Eddy", "Computer Science", "Senior", 1267],
-    ["Jeremiah", "Business", "Freshman", 4356],
-    ["Maya", "Criminal Justice", "Sophomore", 8790]
+    {"name": "Eddy", "major": "Computer Science", "classification": "Senior", "id": 1267},
+    {"name": "Jeremiah", "major": "Business", "classification": "Freshman", "id": 4356},
+    {"name": "Maya", "major": "Criminal Justice", "classification": "Sophomore", "id": 8790},
 ]
 
 def menu():
