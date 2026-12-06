@@ -1,5 +1,0 @@
-Pathfinding on a path 
-Minimax Algorithm
-Machine Learning
-Network Threat Detection
-CS Navigator 
