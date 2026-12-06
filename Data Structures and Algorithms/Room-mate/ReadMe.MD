@@ -41,20 +41,13 @@ To run this application, you will need the following installed on your system:
 
 This application is run from the command line
 
- 
-
-### To add a new student:
-
-This command will start an interactive prompt to guide you through creating a new profile
-
- 
 
 ## Architecture
 
 The system is designed using Object-Oriented principles and consists of two primary classes:
 
-Student and Matcher
+### Student and Matcher
 
--          Student Class: a data class responsible for hold the information for a single student (name, major classification, and a unique ID)
+-          Student Class: a data class responsible for hold the information for a single student (name, major, and classification)
 
 -          Matcher Class: the main application engine. It manages the collection of all Student objects and contains the core matching algorithm

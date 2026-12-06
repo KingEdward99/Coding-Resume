@@ -21,9 +21,7 @@ Student
 - name: string
 - major: string
 - classification: string
-- id: int
 + init(..)
-+ get_id(): int
  
 Matcher
 - all_students: list <Student>

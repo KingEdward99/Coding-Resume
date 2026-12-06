@@ -2,20 +2,24 @@
     This program allows students to find their perfect roommate
     The program presents the user with potential roommates based on name and major
 """
-from time import time
 import random 
 
+#Student database 
+studentDatabase = [
+    {"name": "Eddy", "major": "Computer Science", "classification": "Senior"},
+    {"name": "Jeremiah", "major": "Business", "classification": "Freshman"},
+    {"name": "Maya", "major": "Criminal Justice", "classification": "Sophomore"},
+]
 #Student class to hold the main attributes
 class Student:
 
-    def __init__(self, name, major, classification,_id):
+    def __init__(self, name, major, classification):
         """
         Creating the self instance
         """
         self.name = name
         self.major = major
         self.classificaiton = classification
-        self._id = random.randint(1000,5000)
     
     def accountCreation():
         """
@@ -45,7 +49,7 @@ class Student:
             "Please pick either Computer Science, Nursing, Business, or Criminal Justice"
         )
 
-        newAccount = [name, major, classification,id]
+        newAccount = [name, major, classification]
 
         studentDatabase.append(newAccount)
 
@@ -59,8 +63,6 @@ class Matching:
             """
                 New algorithm to match the users together
             """
-            if newAccount["id"] == studentDatabase["id"]:
-                continue
 
             score = 0 
             if newAccount["major"] == studentDatabase["major"]:
@@ -93,12 +95,6 @@ class Matching:
         else:
             return "Low"
 
-#Student Database, using a list for easier traversal and accessibility
-studentDatabase = [
-    {"name": "Eddy", "major": "Computer Science", "classification": "Senior", "id": 1267},
-    {"name": "Jeremiah", "major": "Business", "classification": "Freshman", "id": 4356},
-    {"name": "Maya", "major": "Criminal Justice", "classification": "Sophomore", "id": 8790},
-]
 
 def menu():
         menu_choice = 0
@@ -108,13 +104,16 @@ def menu():
         print("If you want to view the list of potential roommmates, press 2")
 
         menu_choice = int(input("What option do you want to pick: "))
-
-        if (menu_choice == 1):
-            Student.accountCreation()
-        elif(menu_choice == 2):
-            print(studentDatabase)
-        elif(menu_choice == 3):
-            print("Rank them")
+        while(menu_choice != -1):
+            if (menu_choice == 1):
+                Student.accountCreation()
+            elif(menu_choice == 2):
+                print(studentDatabase)
+            elif(menu_choice == 3):
+                print("Rank them")
+            elif(menu_choice == -1):
+                print("Ending the program")
+                break
 
 #Creating an object
 newStudent = Student("","","",0000)
