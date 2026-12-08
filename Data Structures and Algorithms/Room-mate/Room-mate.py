@@ -2,6 +2,7 @@
     This program allows students to find their perfect roommate
     The program presents the user with potential roommates based on name and major
 """
+from multiprocessing import Value
 import random 
 
 #Student database 
@@ -97,26 +98,32 @@ class Matching:
 
 
 def menu():
-        menu_choice = 0
-        
-        print ("Welcome to the CMRC Room-mate matching system")
+    while True:
+        print("Welcome to the CMRC Roommate Matching System")
         print("If you want to create an account, press 1")
-        print("If you want to view the list of potential roommmates, press 2")
+        print("If you want to view the list of potential roommates, press 2")
+        print("If you want to exit the program, press -1")
 
-        menu_choice = int(input("What option do you want to pick: "))
-        while(menu_choice != -1):
-            if (menu_choice == 1):
-                Student.accountCreation()
-            elif(menu_choice == 2):
-                print(studentDatabase)
-            elif(menu_choice == 3):
-                print("Rank them")
-            elif(menu_choice == -1):
-                print("Ending the program")
-                break
+        try:
+            menu_choice = int(input("What option do you want to pick"))
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+            continue
+
+        if(menu_choice == 1):
+            Student.accountCreation()
+        elif(menu_choice == 2):
+            print(studentDatabase)
+        elif(menu_choice == 3):
+            print("Rank them")
+        elif(menu_choice == -1):
+            print("Ending the program")
+            break
+        else:
+            print("Invalid option. Please choose either -1, 1, 2, or 3")
 
 #Creating an object
-newStudent = Student("","","",0000)
+newStudent = Student("","","")
 newStudent = Matching()
 
 menu()
