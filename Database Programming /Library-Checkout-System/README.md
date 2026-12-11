@@ -3,6 +3,14 @@
 
 This is a Library Checkout System built with **Node.js**, **Express**, **Sequelize**, and **MySQL**. It allows users to manage book checkouts, registrations, and view a dashboard.
 
+**Inspiration & Acknowledgements:** This project was inspired by Harvard CS50
+
+## Tech Stack
+- **Backend & Server-side:** Node.JS, PHP
+- **Database:** MySQL
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+
+
 ## Prerequisites
 
 To run this project locally, you need to have the following installed:
