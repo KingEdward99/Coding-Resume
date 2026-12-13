@@ -1,129 +1,153 @@
-"""
-    This program allows students to find their perfect roommate
-    The program presents the user with potential roommates based on name and major
-"""
-from multiprocessing import Value
-import random 
+import random
 
-#Student database 
-studentDatabase = [
-    {"name": "Eddy", "major": "Computer Science", "classification": "Senior"},
-    {"name": "Jeremiah", "major": "Business", "classification": "Freshman"},
-    {"name": "Maya", "major": "Criminal Justice", "classification": "Sophomore"},
-]
-#Student class to hold the main attributes
+# CLASS 1: The Student Class (Data and Validation)
 class Student:
-
-    def __init__(self, name, major, classification):
-        """
-        Creating the self instance
-        """
-        self.name = name
-        self.major = major
-        self.classificaiton = classification
+    """
+    Represents a single student profile. This class is responsible for
+    holding student data and validating it upon creation.
+    """
     
-    def accountCreation():
-        """
-        Creating an account and inserting it into the database
-        """
+    VALID_CLASSIFICATIONS = ["Freshman", "Sophomore", "Junior", "Senior"]
+    VALID_MAJORS = ["Computer Science", "Nursing", "Business", "Criminal Justice"]
+    
+    def __init__(self, name, major, classification):
+        # --- Validation Logic ---
+        if not name or not name.strip():
+            raise ValueError("Student name cannot be empty.")
+        if major not in self.VALID_MAJORS:
+            raise ValueError(f"'{major}' is not a valid major.")
+        if classification not in self.VALID_CLASSIFICATIONS:
+            raise ValueError(f"'{classification}' is not a valid classification.")
+        
+        # --- Attribute Assignment ---
+        self.name = name.strip()
+        self.major = major
+        self.classification = classification
+        self._id = random.randint(1000, 9999) # The ID is private and auto-generated
 
-        #Having the user enter their info
-        print("Welcome to the CMRC Room-mate. We will help you find the ideal roommate.")
-        name = input("Please enter your first name: ")
-        major = input("Please enter your major: ")
-        classification = input("Please enter your classification: ")
+    def get_id(self):
+        """A public method to safely get the private ID."""
+        return self._id
+    
+    def __repr__(self):
+        """A developer-friendly representation of the object."""
+        return f"Student(ID: {self._id}, Name: {self.name})"
 
-        #Making sure the classification is the correct one
-        proper_classification = ["Freshman", "Sophomore", "Junior", "Senior"]
+# CLASS 2: The Matcher Class (Application Logic)
+class Matcher:
+    """
+    The main application engine. It manages the collection of Student objects
+    and contains the matching logic.
+    """
 
-        while classification not in proper_classification:
-            raise ValueError (
-            f"{classification} is not a valid choice. \n "
-            "Please pick either Freshman, Sophomore, Junior, or Senior"
-        )
+    def __init__(self):
 
-        #Making sure the major is the correct one
-        proper_major = ["Computer Science", "Nursing", "Business", "Criminal Justice"]
-        while major not in proper_major:
-            raise ValueError (
-            f"{major} is not a valid choice. \n "
-            "Please pick either Computer Science, Nursing, Business, or Criminal Justice"
-        )
+        # The database stores a list of Student objects.
+        self._student_database = [
+            Student("Eddy", "Computer Science", "Senior"),
+            Student("Jeremiah", "Business", "Freshman"),
+            Student("Maya", "Criminal Justice", "Sophomore"),
+        ]
+        
+    def create_account_interactively(self):
+        """Creates a new Student object via user input and adds it to the database."""
+        print("\n--- Create New Student Profile ---")
+        while True:
+            name = input("Please enter your first name: ")
+            major = input(f"Please enter your major ({', '.join(Student.VALID_MAJORS)}): ")
+            classification = input(f"Please enter your classification ({', '.join(Student.VALID_CLASSIFICATIONS)}): ")
 
-        newAccount = [name, major, classification]
+            try:
+                # The Student's __init__ method will automatically handle validation.
+                new_student = Student(name, major, classification)
+                self._student_database.append(new_student)
+                print(f"\nAccount created successfully for {new_student.name} with ID {new_student.get_id()}!")
+                return new_student
+            except ValueError as e:
+                # This catches the validation error raised from the Student class
+                print(f"\nError: {e}\nPlease try again.\n")
 
-        studentDatabase.append(newAccount)
-
-class Matching:
-    #scratch algorithm 
-    newAccount = Student.accountCreation()
-
-    def scratch_match(newAccount,studentDatabase):
+    def find_matches(self, current_user):
+        """Finds matches for a given student."""
         potential_matches = []
-        for students in studentDatabase:
-            """
-                New algorithm to match the users together
-            """
 
-            score = 0 
-            if newAccount["major"] == studentDatabase["major"]:
+        for student_in_db in self._student_database:
+            #Using object methods and attributes (.get_id(), .major)
+            if current_user.get_id() == student_in_db.get_id():
+                continue
+
+            score = 0
+            if current_user.major == student_in_db.major:
                 score += 1
-            if newAccount["classification"] == studentDatabase["classification"]:
+            
+            if current_user.classification == student_in_db.classification:
                 score += 1
-        
-        potential_matches.append({"name":studentDatabase["name"], "score":score})
-        
-        return sorted(potential_matches, key = lambda x: x['score'], reverse = True)
 
-    def matching_level():
-        """
-            Calculates the matching level between two students 
-            Returns 'High', 'Medium' or 'Low'
-        """
-        student1 = Student("","","",0000)
-        
-        match = 0
-        for i in range(studentDatabase):
-            if student1.major == studentDatabase[(4*i)+1]:
-                match += 1
-            if student1.classificaiton == studentDatabase[(4*i)+3]:
-                match += 1
-        
-        if match == 2:
-            return "High"
-        elif match == 1:
-            return "Medium"
-        else:
-            return "Low"
+            potential_matches.append({"name": student_in_db.name, "score": score})
 
+        return sorted(potential_matches, key=lambda x: x['score'], reverse=True)
 
-def menu():
+    def view_all_students(self):
+
+        """Prints details for all students in the database."""
+        print("\n---All the students ---")
+
+        for student in self._student_database:
+            print(f"- Name: {student.name}, Major: {student.major}, Classification: {student.classification}")
+
+# ====================================================================
+# Main Application Flow 
+# ====================================================================
+
+def score_to_description(score):
+    if score == 2: 
+        return "High"
+    
+    if score == 1: 
+        return "Medium"
+    
+    return "Low"
+
+ 
+
+def main_menu():
+    application = Matcher()
+    current_user = None # This variable holds a Student object
+
     while True:
-        print("Welcome to the CMRC Roommate Matching System")
-        print("If you want to create an account, press 1")
-        print("If you want to view the list of potential roommates, press 2")
-        print("If you want to exit the program, press -1")
+        print("\n===== CMRC Roommate Matching System =====")
+        #menu options
+        
+        print("Press 1 to create a new account\n ")
+        print("Press 2 to view everyone looking for a roommate\n")
+        print("Press 3 to find a potential match\n")
+        print("Press 4 to exit")
 
-        try:
-            menu_choice = int(input("What option do you want to pick"))
-        except ValueError:
-            print("Invalid input. Please enter a number.")
-            continue
+        choice = input("Please select an option: ")
 
-        if(menu_choice == 1):
-            Student.accountCreation()
-        elif(menu_choice == 2):
-            print(studentDatabase)
-        elif(menu_choice == 3):
-            print("Rank them")
-        elif(menu_choice == -1):
-            print("Ending the program")
+        if choice == '1':
+            current_user = application.create_account_interactively()
+        elif choice == '2':
+            application.view_all_students()
+        elif choice == '3':
+            if current_user:
+                matches = application.find_matches(current_user)
+                
+                print(f"\n--- Top Matches for {current_user.name} ---")
+
+                for match in matches:
+                    description = score_to_description(match['score'])
+                    print(f"  - Name: {match['name']}, Match Level: {description}")
+
+            else:
+                print("\nError: Please create an account (Option 1) first.")
+        elif choice == '4':
+            print("Goodbye!")
             break
+
         else:
-            print("Invalid option. Please choose either -1, 1, 2, or 3")
+            print("Invalid option. Please try again.")
 
-#Creating an object
-newStudent = Student("","","")
-newStudent = Matching()
-
-menu()
+# --- Starting the program---
+if __name__ == "__main__":
+    main_menu()
